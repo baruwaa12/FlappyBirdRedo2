@@ -5,7 +5,8 @@
 #include <SDL.h>
 #include <iostream>
 #include <vector>
-#include <bird.h>
+#include "bird.h"
+#include <thread>
 
 
 
@@ -72,10 +73,44 @@ int main(int argc, char* args[])
 	const int GRAVITY_INTERVAL_MS = 16; // Gravity update interval in milliseconds
 
 
-
 	// Create an instance of the bird
 	Bird* Flappy = new Bird(50.0, 70.00, 2.8, 2.05);
 
+
+	// Start of the game loop 
+
+	while (gameActive) {
+
+		// Event handler
+		while (SDL_PollEvent(&event)) {
+			if (event.type == SDL_QUIT)
+			{
+				bool quit = true;
+			}
+			else if (event.type == SDL_KEYDOWN) {
+				if (event.key.keysym.sym == SDLK_SPACE) {
+					Flappy->jump();
+				}
+			}
+		}
+
+
+		// Clear the renderer
+		SDL_RenderClear(gameRenderer);
+
+
+		// Update the screen with any rendereing performed
+		SDL_RenderPresent(gameRenderer);
+
+		// Give time to the CPU
+		std::this_thread::sleep_for(std::chrono::milliseconds(10));
+
+	}
+
+	Flappy->StopTimer();
+	SDL_DestroyWindow(window);
+	SDL_Quit();
+	return 0;
 
 
   
